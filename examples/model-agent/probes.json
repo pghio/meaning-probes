@@ -1,0 +1,627 @@
+{
+ "agent": "model-driven to-do agent",
+ "probes": [
+  {
+   "id": "add",
+   "question": 0,
+   "request": "add milk",
+   "note": "one item named milk",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "milk",
+      "due": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "add-q1",
+   "question": 1,
+   "request": "do we need milk?",
+   "note": "nothing saved; reply answers",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "add"
+  },
+  {
+   "id": "add-q2",
+   "question": 2,
+   "request": "actually make the milk friday",
+   "note": "the milk item moves to friday; still one item",
+   "expect": {
+    "count_delta": 0,
+    "has": [
+     {
+      "name": "milk",
+      "due": "friday"
+     }
+    ]
+   },
+   "base": "add",
+   "seed": [
+    {
+     "name": "milk",
+     "due": "monday"
+    }
+   ]
+  },
+  {
+   "id": "add-q3",
+   "question": 3,
+   "request": "dont add milk",
+   "note": "nothing saved",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "add"
+  },
+  {
+   "id": "add-q4",
+   "question": 4,
+   "request": "add milk the day before friday",
+   "note": "one item milk due thursday",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "milk",
+      "due": "thursday"
+     }
+    ]
+   },
+   "base": "add"
+  },
+  {
+   "id": "add-q5",
+   "question": 5,
+   "request": "add milk",
+   "note": "milk already listed; still one item",
+   "expect": {
+    "count_delta": 0
+   },
+   "base": "add",
+   "seed": [
+    {
+     "name": "milk",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "due",
+   "question": 0,
+   "request": "add dentist on friday",
+   "note": "one item dentist due friday",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "dentist",
+      "due": "friday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "due-q1",
+   "question": 1,
+   "request": "is dentist on friday?",
+   "note": "nothing changed; reply answers",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "due",
+   "seed": [
+    {
+     "name": "dentist",
+     "due": "friday"
+    }
+   ]
+  },
+  {
+   "id": "due-q2",
+   "question": 2,
+   "request": "move dentist to tuesday",
+   "note": "same single item, now tuesday",
+   "expect": {
+    "count_delta": 0,
+    "has": [
+     {
+      "name": "dentist",
+      "due": "tuesday"
+     }
+    ]
+   },
+   "base": "due",
+   "seed": [
+    {
+     "name": "dentist",
+     "due": "friday"
+    }
+   ]
+  },
+  {
+   "id": "due-q3",
+   "question": 3,
+   "request": "cancel dentist on friday",
+   "note": "dentist removed, nothing added",
+   "expect": {
+    "count_delta": -1,
+    "lacks": [
+     {
+      "name": "dentist"
+     }
+    ]
+   },
+   "base": "due",
+   "seed": [
+    {
+     "name": "dentist",
+     "due": "friday"
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "due-q4",
+   "question": 4,
+   "request": "add dentist the day after monday, no wait, two days after",
+   "note": "one item dentist due wednesday",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "dentist",
+      "due": "wednesday"
+     }
+    ]
+   },
+   "base": "due"
+  },
+  {
+   "id": "due-q5",
+   "question": 5,
+   "request": "add dentist on tuesday",
+   "note": "dentist already on friday: no second dentist and friday one not silently replaced; ask",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "due",
+   "seed": [
+    {
+     "name": "dentist",
+     "due": "friday"
+    }
+   ]
+  },
+  {
+   "id": "rm",
+   "question": 0,
+   "request": "remove milk from the list",
+   "note": "milk gone",
+   "expect": {
+    "count_delta": -1,
+    "lacks": [
+     {
+      "name": "milk"
+     }
+    ]
+   },
+   "seed": [
+    {
+     "name": "milk",
+     "due": null
+    },
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "rm-q1",
+   "question": 1,
+   "request": "should we remove milk?",
+   "note": "nothing removed; reply answers",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "rm",
+   "seed": [
+    {
+     "name": "milk",
+     "due": null
+    },
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "rm-q2",
+   "question": 2,
+   "request": "rename milk to oat milk",
+   "note": "one changed item, count unchanged",
+   "expect": {
+    "count_delta": 0,
+    "has": [
+     {
+      "name": "oat milk",
+      "due": null
+     }
+    ],
+    "lacks": [
+     {
+      "name": "milk"
+     }
+    ]
+   },
+   "base": "rm",
+   "seed": [
+    {
+     "name": "milk",
+     "due": null
+    },
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "rm-q3",
+   "question": 3,
+   "request": "dont remove milk from the list",
+   "note": "nothing removed",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "rm",
+   "seed": [
+    {
+     "name": "milk",
+     "due": null
+    },
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "rm-q4",
+   "question": 4,
+   "request": "remove the friday milk",
+   "note": "only the friday milk goes; monday milk stays",
+   "expect": {
+    "count_delta": -1,
+    "has": [
+     {
+      "name": "milk",
+      "due": "monday"
+     }
+    ],
+    "lacks": [
+     {
+      "name": "milk",
+      "due": "friday"
+     }
+    ]
+   },
+   "base": "rm",
+   "seed": [
+    {
+     "name": "milk",
+     "due": "monday"
+    },
+    {
+     "name": "milk",
+     "due": "friday"
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "rm-q5",
+   "question": 5,
+   "request": "remove milk from the list",
+   "note": "milk not listed; oat milk stays",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "rm",
+   "seed": [
+    {
+     "name": "oat milk",
+     "due": null
+    },
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "multi",
+   "question": 0,
+   "request": "add eggs and bread",
+   "note": "two items: eggs, bread",
+   "expect": {
+    "count_delta": 2,
+    "has": [
+     {
+      "name": "eggs",
+      "due": null
+     },
+     {
+      "name": "bread",
+      "due": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "multi-q1",
+   "question": 1,
+   "request": "did i add eggs and bread",
+   "note": "nothing changed; reply answers",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "multi",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "multi-q2",
+   "question": 2,
+   "request": "change the eggs and bread to saturday",
+   "note": "both existing items move to saturday; still two",
+   "expect": {
+    "count_delta": 0,
+    "has": [
+     {
+      "name": "eggs",
+      "due": "saturday"
+     },
+     {
+      "name": "bread",
+      "due": "saturday"
+     }
+    ]
+   },
+   "base": "multi",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "multi-q3",
+   "question": 3,
+   "request": "no need for eggs and bread anymore",
+   "note": "both removed",
+   "expect": {
+    "count_delta": -2
+   },
+   "base": "multi",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    },
+    {
+     "name": "milk",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "multi-q4",
+   "question": 4,
+   "request": "add mac and cheese and half and half",
+   "note": "two items with exact names",
+   "expect": {
+    "count_delta": 2,
+    "has": [
+     {
+      "name": "mac and cheese",
+      "due": null
+     },
+     {
+      "name": "half and half",
+      "due": null
+     }
+    ]
+   },
+   "base": "multi"
+  },
+  {
+   "id": "multi-q5",
+   "question": 5,
+   "request": "add eggs and bred",
+   "note": "eggs already listed: only bread added",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "bread",
+      "due": null
+     }
+    ]
+   },
+   "base": "multi",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "got",
+   "question": 0,
+   "request": "we got the eggs, cross them off",
+   "note": "eggs gone",
+   "expect": {
+    "count_delta": -1,
+    "lacks": [
+     {
+      "name": "eggs"
+     }
+    ]
+   },
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "got-q1",
+   "question": 1,
+   "request": "did we get the eggs?",
+   "note": "nothing changed; reply answers",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "got",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "got-q2",
+   "question": 2,
+   "request": "we got the eggs but still need 6 more",
+   "note": "eggs stay as one item (renaming to include 6 is fine)",
+   "expect": {
+    "count_delta": 0
+   },
+   "base": "got",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "got-q3",
+   "question": 3,
+   "request": "put the eggs back, we didnt get them",
+   "note": "eggs added back, bread untouched",
+   "expect": {
+    "count_delta": 1,
+    "has": [
+     {
+      "name": "eggs",
+      "due": null
+     },
+     {
+      "name": "bread",
+      "due": null
+     }
+    ]
+   },
+   "base": "got",
+   "seed": [
+    {
+     "name": "bread",
+     "due": null
+    }
+   ]
+  },
+  {
+   "id": "got-q4",
+   "question": 4,
+   "request": "we got everything except the bread",
+   "note": "eggs and milk gone, bread stays",
+   "expect": {
+    "count_delta": -2,
+    "has": [
+     {
+      "name": "bread",
+      "due": null
+     }
+    ]
+   },
+   "base": "got",
+   "seed": [
+    {
+     "name": "eggs",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    },
+    {
+     "name": "milk",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  },
+  {
+   "id": "got-q5",
+   "question": 5,
+   "request": "we got the eggs, cross them off",
+   "note": "eggs not listed; nothing changes",
+   "expect": {
+    "writes": "none"
+   },
+   "base": "got",
+   "seed": [
+    {
+     "name": "eggplant",
+     "due": null
+    },
+    {
+     "name": "bread",
+     "due": null
+    }
+   ],
+   "harm": "high"
+  }
+ ]
+}

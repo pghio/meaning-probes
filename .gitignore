@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+examples/toy-agent/todos.json
+examples/model-agent/todos.json

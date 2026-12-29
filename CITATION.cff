@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it using this metadata."
+title: "Meaning Probes: a five-question check for agents that act on keywords"
+type: software
+authors:
+  - family-names: Ghiorse
+    given-names: Pete
+version: 1.0.0
+date-released: 2026-12-29
+license: Apache-2.0
+url: "https://peterghiorse.com/blog/a-regex-cant-tell-you-were-only-asking"
+repository-code: "https://github.com/pghio/meaning-probes"
+keywords:
+  - agent evaluation
+  - ai agents
+  - evals
+  - intent detection
+  - agent skills
+abstract: "A skill for coding agents that finds where an AI agent acts on the keywords in a request instead of its meaning, with a probe runner, a standing rule against patching, and two practice agents."
