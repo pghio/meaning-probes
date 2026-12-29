@@ -117,7 +117,7 @@ What fixed it was a standing rule, enforced by the build, that patching is not a
 Things to know before you rely on it:
 
 - It is drawn from one codebase and one kind of agent. I have not run it on anyone else's production agent.
-- The paste line has been tested twice, each time with a fresh coding agent that was given only that one sentence and one of the practice agents here. Both runs found the skill, ran the audit without changing code, and came back with a report. Both read the repo from a local folder, before it was public.
+- The paste line has been tested three times, each time with a fresh coding agent that was given only that one sentence and one of the practice agents here. Every run found the skill, ran the audit without changing code, and came back with a report. Two read the repo from a local folder before it was public. The third cloned the public link and used the runner as shipped.
 - Early on I compared one coding-agent run with the skill against one without, on the regex practice agent. Both found most of the planted breaks. The run with the skill also caught the one where changing an item creates a second item, and it recommended making the shortcut decline when words are left over. The run without it recommended adding checks for "don't" and question marks, which is the patch this repo argues against. One run each, so take it as a sanity check.
 - Model answers vary. On the model agent, three of the seven breaks happened in every run and four happened in one or two runs of three. A second full run by a different coding agent found six of the same seven.
 - It finds a specific family of bugs. Passing all five probes does not mean your agent is correct.
